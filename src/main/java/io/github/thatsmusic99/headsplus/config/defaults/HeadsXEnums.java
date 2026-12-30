@@ -529,7 +529,8 @@ public enum HeadsXEnums {
     NAUTILUS("&6Nautilus", "3bb340dd3302615348de5162fe1670b9c5c9c616cd92d2de9d8398cb33e842ae", "animals", 4.3),
     PARCHED("&7Parched", "24aeceff5f26dd8413c5c03547c234ac03108d187af0b9cd834a8ce12598591c", "mobs", 4.3),
     ZOMBIE_NAUTILUS("&7Zombie Nautilus", "fd9a933376da44c3391307cb9f4cf03f16f3a54f495fd5a11bad8a373f9d5720", "mobs", 4.3),
-    CORAL_ZOMBIE_NAUTILUS("&eCoral Zombie Nautilus", "d516e18f400b8c48190b3438a75feefda45367f0ae5d4e49732c417251650ecf", "mobs", 4.3);
+    CORAL_ZOMBIE_NAUTILUS("&eCoral Zombie Nautilus", "d516e18f400b8c48190b3438a75feefda45367f0ae5d4e49732c417251650ecf", "mobs", 4.3),
+    SULFUR_CUBE("&eSulfur Cube", "ca9570cd1dc43c1e83f36cc4995665513dc2405dad241d2114249e8da976fc3d", "mobs", 4.4);
 
 
     public final String name;

@@ -45,8 +45,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Files;
 import java.util.*;
 import java.util.concurrent.Executor;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class HeadsPlus extends JavaPlugin {
 
@@ -70,9 +68,6 @@ public class HeadsPlus extends JavaPlugin {
     public static final Executor async = task -> Bukkit.getScheduler().runTaskAsynchronously(HeadsPlus.get(), task);
     public static final Executor sync = task -> Bukkit.getScheduler().runTask(HeadsPlus.get(), task);
 
-    private static final Pattern OLD_VERSION_PATTERN = Pattern.compile("^1\\.(\\d+)(?:\\.\\d+)?");
-    private static final Pattern NEW_VERSION_PATTERN = Pattern.compile("^(\\d+)\\.(\\d+)(?:\\.\\d+|-(?:snapshot|rc|pre)-\\d+)?");
-
     @Override
     public void onLoad() {
         instance = this;
@@ -92,7 +87,6 @@ public class HeadsPlus extends JavaPlugin {
         try {
             instance = this;
 
-            // Set up the NMS
             if (!checkVersion()) return;
 
             // Set up Vault connection
@@ -453,47 +447,21 @@ public class HeadsPlus extends JavaPlugin {
 
     private boolean checkVersion() {
 
-        getLogger().info("Checking version: " + Bukkit.getBukkitVersion());
-        Matcher oldVersion = OLD_VERSION_PATTERN.matcher(Bukkit.getBukkitVersion());
-        Matcher newVersion = NEW_VERSION_PATTERN.matcher(Bukkit.getBukkitVersion());
-        if (oldVersion.matches()) {
-            String bukkitVersion = oldVersion.group(1);
-            int number = Integer.parseInt(bukkitVersion);
-            if (number < 15) {
-                getLogger().severe("!!! YOU ARE USING HEADSPLUS ON AN OLD UNSUPPORTED VERSION. !!!");
-                getLogger().severe("The plugin only supports 1.15.2 to 1.21.");
-                getLogger().severe("Please update your server if you wish to continue using the plugin.");
-                getLogger().severe("To prevent any damage, the plugin is now disabling...");
+        String version = Bukkit.getBukkitVersion();
+        getLogger().info("Checking version: " + version);
+        switch (ServerVersion.check(version)) {
+            case TOO_OLD:
+                getLogger().severe("HeadsPlus requires Minecraft 1.15.2 or later. Disabling the plugin.");
                 setEnabled(false);
                 return false;
-            } else if (number > 21) {
-                getLogger().severe("!!! YOU ARE USING HEADSPLUS ON A NEW UNSUPPORTED VERSION. !!!");
-                getLogger().severe("The plugin only supports 1.15.2 to 1.21.");
-                getLogger().severe("Considering this is a new version though, there's a chance the plugin still works.");
-                getLogger().severe("The plugin will remain enabled, but update it as soon as possible.");
-                getLogger().severe("If this is the latest version and you find problems/bugs, please report them.");
-                getLogger().severe("Any new entities with special properties will be implemented in a newer plugin " +
-                        "version.");
-                getLogger().severe("And lastly, how DARE you update faster than I can, pesky lass");
-            }
-        } else if (newVersion.find()) {
-            int majorVersion = Integer.parseInt(newVersion.group(1));
-            int minorVersion = Integer.parseInt(newVersion.group(2));
-
-            if (majorVersion > 25 && minorVersion > 1) {
-                getLogger().severe("!!! YOU ARE USING HEADSPLUS ON A NEW UNSUPPORTED VERSION. !!!");
-                getLogger().severe("The plugin only supports 1.15.2 to 1.21.");
-                getLogger().severe("Considering this is a new version though, there's a chance the plugin still works.");
-                getLogger().severe("The plugin will remain enabled, but update it as soon as possible.");
-                getLogger().severe("If this is the latest version and you find problems/bugs, please report them.");
-                getLogger().severe("Any new entities with special properties will be implemented in a newer plugin " +
-                        "version.");
-                getLogger().severe("And lastly, how DARE you update faster than I can, pesky lass");
-            }
-        } else {
-            getLogger().severe("Couldn't parse the server version " + Bukkit.getBukkitVersion() + " - things may go wrong if this version is not supported!");
+            case NEWER:
+                getLogger().warning("Server version " + version + " is newer than the supported versions "
+                        + "(1.15.2 to 1.21.11 and 26.1 to 26.3). HeadsPlus will continue to run.");
+                break;
+            case UNKNOWN:
+                getLogger().warning("Could not determine compatibility with server version " + version + ".");
+                break;
         }
-
 
         // death to the dodgy forks and hybrids
         for (DangerousServer server : Arrays.asList(

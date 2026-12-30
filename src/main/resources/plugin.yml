@@ -1,6 +1,6 @@
 main: io.github.thatsmusic99.headsplus.HeadsPlus
 name: HeadsPlus
-version: ${hp-project.version}
+version: ${project.version}
 api-version: 1.13
 description: Spawns in heads with extra features.
 author: Thatsmusic99
