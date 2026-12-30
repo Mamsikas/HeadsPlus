@@ -173,6 +173,10 @@ public class MaskManager {
                             HeadsPlus.debug("Effect: " + effectStr);
                             String[] content = effectStr.split(":");
                             PotionEffectType effectType = PotionEffectType.getByName(content[0]);
+                            // Older masks.yml files use the Bukkit name for minecraft:strength.
+                            if (effectType == null && "INCREASE_DAMAGE".equalsIgnoreCase(content[0])) {
+                                effectType = PotionEffectType.getByName("STRENGTH");
+                            }
                             if (effectType == null)
                                 throw new IllegalArgumentException("Mask effect " + content[0] + " is not an existing" +
                                         " potion effect! (Mask: " + key + ")");

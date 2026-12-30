@@ -13,6 +13,7 @@ import org.bukkit.inventory.meta.SkullMeta;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 /**
@@ -123,9 +124,9 @@ public class PaperProfileHandler implements IProfileHandler {
 
     @Override
     public void forceSetProfileTexture(@NotNull SkullMeta meta, @NotNull String name, @NotNull String texture) {
-        PlayerProfile profile = Bukkit.getServer().createProfile(UUID.nameUUIDFromBytes(texture.getBytes()), name);
+        // A custom head already has a UUID, name and texture. No player lookup is needed.
+        PlayerProfile profile = Bukkit.getServer().createProfile(UUID.nameUUIDFromBytes(texture.getBytes(StandardCharsets.UTF_8)), name);
         profile.setProperty(new ProfileProperty("textures", texture));
-        profile.complete(true, true);
         meta.setPlayerProfile(profile);
     }
 }
