@@ -9,12 +9,16 @@ HeadsPlus (referred to as the HeadsPlus Project on Github) is one of Spigot's mo
 
 Currently, HeadsPlus has 21,000+ downloads, over 50 reviews (55/60) praising the plugin, 600+ live servers with 600-1200 players, and a committed developer always looking to find ways to improve the plugin even more and make it stand out even more among other plugins.
 
-## Installation/Cloning
-HeadsPlus uses Maven to manage its dependencies, with most of these provided in a library folder within the project.
+## Paper 26.3
 
-The command which is used by the developer herself is `mvn clean install` and should work fine on itself.
+This fork builds against Paper 26.3 build 278. Use Java 25 to run the server.
 
-HeadsPlus uses the CraftBukkit API, which requires you to have run BuildTools on your system for each version.
+1. Download `HeadsPlus-*.jar` from the artifacts of a successful [Build HeadsPlus run](https://github.com/Mamsikas/HeadsPlus/actions/workflows/build.yml).
+2. Stop the server and back up `plugins/HeadsPlus/` before upgrading.
+3. Replace the previous HeadsPlus JAR in `plugins/` and start the server.
+
+To build locally, use JDK 25 and Maven 3.9 or later. Run `mvn clean verify` and install
+`target/HeadsPlus-*.jar`. The `original-` JAR lacks the bundled libraries.
 
 ## Using HeadsPlus in Maven
 HeadsPlus uses JitPack to host its repository. To use HeadsPlus as a library in your project, add the following in your project:

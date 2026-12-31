@@ -9,6 +9,7 @@ import org.bukkit.ChatColor;
 
 public class ConfigHeads extends HPConfig {
 
+    private static final double HEADS_VERSION = 4.4;
     private static ConfigHeads instance;
 
     public ConfigHeads() throws Exception {
@@ -23,10 +24,10 @@ public class ConfigHeads extends HPConfig {
                 "If you're looking for mobs.yml instead to change mob drops, please go there :)");
 
         addDefault("update-heads", true, "Whether the plugin should add more heads included with updates.");
-        addDefault("version", 4.3);
+        addDefault("version", HEADS_VERSION);
 
         makeSectionLenient("heads");
-        if (isNew() || getDouble("version") < 4.3) {
+        if (isNew() || getDouble("version") < HEADS_VERSION) {
             if (ConfigCustomHeads.get() != null) return;
             for (HeadsXEnums head : HeadsXEnums.values()) {
                 if (isNew() || head.version > getDouble("version")) {
@@ -40,7 +41,7 @@ public class ConfigHeads extends HPConfig {
                 }
             }
 
-            set("version", 4.3);
+            set("version", HEADS_VERSION);
         }
     }
 
